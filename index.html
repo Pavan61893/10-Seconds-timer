@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            justify-content: center;
+        }
+        h1 {
+            font-size: 45px;
+        }
+        button{
+            font-size: 25px;
+            color: cadetblue;
+            border-radius: 10px;
+            border-color: cadetblue;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+       <h1 id="seconds">10</h1>
+       <button onclick="start()">start</button>
+    </div>   
+    <script>
+        function start() {
+            let time = 10;
+            
+            let x = setInterval(function () {
+                time--;
+                document.getElementById("seconds").innerHTML=time;
+                if (time<=0) {
+                    clearInterval(x);
+                    document.getElementById("seconds").innerHTML="time up!"
+                }
+
+            }, 1000);
+
+        }
+
+    </script>
+</body>
+</html>
